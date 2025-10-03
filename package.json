@@ -1,0 +1,14 @@
+{
+  "name": "triptakerz-tracker",
+  "version": "1.0.0",
+  "description": "TripTakerz \u2014 Passport & Visa Tracker (Local and Team Mode)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

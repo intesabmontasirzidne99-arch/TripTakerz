@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark">
+  <title>TripTakerz — Passport & Visa Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- To enable Team Mode (multi-user), set API_BASE_URL to your server origin, e.g. http://localhost:5173 -->
+  <script>window.API_BASE_URL = localStorage.getItem("API_BASE_URL") || null;</script>
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div class="brand">
+        <img alt="TripTakerz Logo" src="./assets/logo.svg"/>
+        <div>
+          <h1><span>TripTakerz</span> — Passport &amp; Visa Tracker</h1>
+          <div class="contact">
+            57, Jinnat Plaza, Madani Avenue, 100 Feet Road, Vatara, Dhaka, Bangladesh<br/>
+            Phone: 09647-662266 &nbsp;•&nbsp; WhatsApp: 01825-998899 &nbsp;•&nbsp; Email: info@triptakerz.com &nbsp;•&nbsp; Web: triptakerz.com
+          </div>
+        </div>
+      </div>
+      <div class="toolbar no-print">
+        <label class="theme-toggle" title="Toggle dark mode">
+          <input id="themeChk" type="checkbox" />
+          <span>Dark mode</span>
+        </label>
+        <div class="team-toggle">
+          <select id="modeSelect" title="Choose data mode">
+            <option value="local">Local Mode (This Computer)</option>
+            <option value="team">Team Mode (Server)</option>
+          </select>
+          <input id="apiBaseInput" placeholder="http://localhost:5173" title="Server URL for Team Mode"/>
+          <button class="btn btn-quiet" id="saveServerBtn" title="Save server URL">Save</button>
+        </div>
+        <button class="btn" id="exportBtn">⬇️ Export CSV</button>
+        <button class="btn" id="importBtn">📂 Import JSON</button>
+        <button class="btn btn-danger" id="clearBtn">🗑️ Clear All</button>
+      </div>
+    </header>
+
+    <main class="grid grid-2">
+      <section class="card">
+        <h2>New Client / Case</h2>
+        <form id="clientForm">
+          <div class="row">
+            <div>
+              <label>Full Name <span class="req">*</span></label>
+              <input required name="fullName" placeholder="e.g., Nafisa Rahman" autocomplete="name"/>
+            </div>
+            <div>
+              <label>Client ID (auto if blank)</label>
+              <input name="clientId" placeholder="e.g., CL-2025-001"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Phone</label>
+              <input name="phone" placeholder="+8801..." autocomplete="tel" pattern="\+?\d[\d\s\-]{6,}"/>
+            </div>
+            <div>
+              <label>Email</label>
+              <input type="email" name="email" placeholder="client@example.com" autocomplete="email"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Passport No. <span class="req">*</span></label>
+              <input required name="passportNo" placeholder="A1234567" minlength="6" maxlength="12"/>
+            </div>
+            <div>
+              <label>Passport Expiry</label>
+              <input type="date" name="passportExpiry"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Visa Country</label>
+              <input name="visaCountry" placeholder="e.g., Malaysia" />
+            </div>
+            <div>
+              <label>Visa Type</label>
+              <select name="visaType">
+                <option value="Tourist">Tourist</option>
+                <option value="Business">Business</option>
+                <option value="Student">Student</option>
+                <option value="Work">Work</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Received Receipt #</label>
+              <input name="receiptNo" placeholder="RCPT-0001"/>
+            </div>
+            <div>
+              <label>Received Date</label>
+              <input type="date" name="receivedDate"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Current Stage</label>
+              <select name="stage">
+                <option>Received Receipt</option>
+                <option>Documents Verified</option>
+                <option>Submitted to Embassy</option>
+                <option>In Process</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Delivered</option>
+              </select>
+            </div>
+            <div>
+              <label>Assigned Agent</label>
+              <input name="agent" placeholder="e.g., A. Karim"/>
+            </div>
+          </div>
+          <div>
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Any specific requirements, missing docs, timelines…"></textarea>
+          </div>
+
+          <h3 class="subhead">Billing (optional)</h3>
+          <div class="row">
+            <div>
+              <label>Invoice No.</label>
+              <input name="invoiceNo" placeholder="INV-2025-0001"/>
+            </div>
+            <div>
+              <label>Invoice Date</label>
+              <input type="date" name="invoiceDate"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Visa Fee (BDT)</label>
+              <input name="feeVisa" type="number" step="0.01" min="0" placeholder="0.00"/>
+            </div>
+            <div>
+              <label>Service Charge (BDT)</label>
+              <input name="feeService" type="number" step="0.01" min="0" placeholder="0.00"/>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Urgent/Other Fee (BDT)</label>
+              <input name="feeOther" type="number" step="0.01" min="0" placeholder="0.00"/>
+            </div>
+            <div>
+              <label>Discount (BDT)</label>
+              <input name="discount" type="number" step="0.01" min="0" placeholder="0.00"/>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-primary" type="submit">💾 Save / Update</button>
+            <button class="btn btn-quiet" type="button" id="resetBtn">↺ Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Cases</h2>
+        <div class="searchbar">
+          <input id="q" placeholder="Search by name, passport, country, stage…" />
+          <select id="stageFilter">
+            <option value="">All stages</option>
+            <option>Received Receipt</option>
+            <option>Documents Verified</option>
+            <option>Submitted to Embassy</option>
+            <option>In Process</option>
+            <option>Approved</option>
+            <option>Rejected</option>
+            <option>Delivered</option>
+          </select>
+          <select id="sortSelect" title="Sort">
+            <option value="createdAt_desc">Newest</option>
+            <option value="createdAt_asc">Oldest</option>
+            <option value="name_asc">Name A→Z</option>
+            <option value="name_desc">Name Z→A</option>
+          </select>
+        </div>
+        <table class="table" id="casesTable" aria-describedby="casesSummary">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Passport</th>
+              <th>Visa</th>
+              <th>Stage</th>
+              <th>Agent</th>
+              <th class="no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="casesSummary" class="muted" style="margin-top:6px"></div>
+      </section>
+    </main>
+
+    <section class="card no-print">
+      <h2>PDF / Receipt Output</h2>
+      <p class="muted">Select a case and click <em>Receipt PDF</em>, <em>Visa Summary PDF</em>, or <em>Invoice PDF</em>. Your browser will open a print dialog where you can “Save as PDF”.</p>
+    </section>
+
+    <div class="footer no-print">© TripTakerz • All rights reserved</div>
+  </div>
+
+  <div id="print-area"></div>
+
+  <script src="./qr-min.js"></script>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
